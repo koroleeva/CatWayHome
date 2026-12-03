@@ -1,0 +1,227 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    font-family: Arial, sans-serif;
+    color: #f5efff;
+    background: linear-gradient(135deg, #151326, #302348);
+}
+
+.game-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 5vw, 42px);
+    color: #e3c9ff;
+}
+
+header p {
+    margin: 0;
+    color: #bdb0d2;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    background: #272139;
+    border: 1px solid #504265;
+    border-radius: 14px;
+}
+
+.game-area {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #685481;
+    border-radius: 18px;
+    background: #1c1830;
+    box-shadow: 0 12px 40px #00000040;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    background: #171326dd;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h2 {
+    margin: 0 0 12px;
+    font-size: clamp(20px, 4vw, 32px);
+    color: #e3c9ff;
+}
+
+.overlay p {
+    margin: 0 0 24px;
+    color: #d0c4e3;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #b99ae8;
+    color: #21182f;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    touch-action: manipulation;
+}
+
+button:hover {
+    background: #d5baff;
+}
+
+button:active {
+    background: #9676c7;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.instructions {
+    margin-top: 20px;
+    padding: 16px;
+    text-align: center;
+    background: #272139;
+    border: 1px solid #504265;
+    border-radius: 14px;
+}
+
+.instructions h3 {
+    margin: 0 0 12px;
+    color: #e3c9ff;
+}
+
+.instructions p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #bdb0d2;
+}
+
+.mobile-controls {
+    display: none;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.mobile-controls button {
+    width: 65px;
+    height: 55px;
+    padding: 0;
+    font-size: 28px;
+    touch-action: none;
+    user-select: none;
+}
+
+#jump-btn {
+    margin-left: 24px;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+    .mobile-controls {
+        display: flex;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    .game-stats {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .overlay p {
+        margin-bottom: 12px;
+        font-size: 13px;
+    }
+
+    .overlay button {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .game-buttons button {
+        flex: 1;
+    }
+
+    .mobile-controls button {
+        width: 75px;
+        height: 60px;
+    }
+
+    .overlay h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .overlay p {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-stats {
+        font-size: 12px;
+    }
+
+    .overlay {
+        padding: 8px;
+    }
+
+    .overlay button {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat's Way Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-container">
+        <header>
+            <h1>🐾 Cat's Way Home</h1>
+            <p>Помоги котику собрать рыбки и вернуться домой!</p>
+        </header>
+
+        <div class="game-stats">
+            <span>🐟 Рыбки: <b id="score">0</b>/5</span>
+            <span>🏆 Рекорд: <b id="best-score">0</b>/5</span>
+            <span>⏱ Время: <b id="timer">0.0</b> с</span>
+            <span>⭐ Лучшее время: <b id="best-time">—</b></span>
+        </div>
+
+        <div class="game-area">
+            <canvas id="game" width="960" height="540"></canvas>
+
+            <div id="overlay" class="overlay">
+                <h2 id="message-title">Котик по дороге домой</h2>
+                <p id="message-text">
+                    Собери пять рыбок и доберись до домика.
+                    Остерегайся пропастей и шипов!
+                </p>
+                <button id="start-btn">Начать игру</button>
+            </div>
+        </div>
+
+        <div class="game-buttons">
+            <button id="pause-btn">Пауза</button>
+            <button id="restart-btn">Заново</button>
+        </div>
+
+        <div class="mobile-controls">
+            <button id="left-btn" aria-label="Влево">←</button>
+            <button id="right-btn" aria-label="Вправо">→</button>
+            <button id="jump-btn" aria-label="Прыжок">↑</button>
+        </div>
+
+        <div class="instructions">
+            <h3>Управление</h3>
+            <p>← → или A / D — движение</p>
+            <p>Space или W — прыжок</p>
+            <p>Собери все пять рыбок, чтобы открыть домик.</p>
+        </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
